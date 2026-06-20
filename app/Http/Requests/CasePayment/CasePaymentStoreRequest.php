@@ -16,7 +16,7 @@ class CasePaymentStoreRequest extends FormRequest
     {
         return [
             'case_id' => 'required|exists:cases,id' ,
-            'amount' => 'required|integer|min:1',
+            'amount' => 'required|numeric|min:1',
             'payment_date' => 'required|date' ,
             'notes' => 'nullable|string|max:500'
         ];

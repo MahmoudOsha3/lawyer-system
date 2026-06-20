@@ -17,25 +17,48 @@ class CaseSessionController extends Controller
         $query = CaseSession::query()
             ->with(['case.client:id,name']);
 
-        if ($request->search) {
+        // Search
+        if ($request->filled('search')) {
             $query->whereHas('case', function ($q) use ($request) {
                 $q->where('case_number', 'like', "%{$request->search}%")
-                ->orWhere('court', 'like', "%{$request->search}%")
-                ->orWhere('opponent', 'like', "%{$request->search}%")
-                ->orWhereHas('client', function ($q2) use ($request) {
-                    $q2->where('name', 'like', "%{$request->search}%");
-                });
+                    ->orWhere('court', 'like', "%{$request->search}%")
+                    ->orWhere('opponent', 'like', "%{$request->search}%")
+                    ->orWhereHas('client', function ($q2) use ($request) {
+                        $q2->where('name', 'like', "%{$request->search}%");
+                    });
             });
         }
 
-        if ($request->from) {
+        // From Date
+        if ($request->filled('from')) {
             $query->whereDate('session_date', '>=', $request->from);
         }
 
-        if ($request->to) {
+        // To Date
+        if ($request->filled('to')) {
             $query->whereDate('session_date', '<=', $request->to);
         }
 
+        // Statistics (على كل البيانات بعد الفلترة)
+        $statsQuery = clone $query;
+
+        $stats = [
+            'total_sessions' => (clone $statsQuery)->count(),
+
+            'completed_sessions' => (clone $statsQuery)
+                ->whereNotNull('session_result')
+                ->where('session_result', '!=', '')
+                ->count(),
+
+            'pending_sessions' => (clone $statsQuery)
+                ->where(function ($q) {
+                    $q->whereNull('session_result')
+                        ->orWhere('session_result', '');
+                })
+                ->count(),
+        ];
+
+        // Sessions List
         $sessions = $query
             ->orderByRaw("
                 CASE
@@ -47,9 +70,14 @@ class CaseSessionController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return Inertia::render("Sessions/Index", [
+        return Inertia::render('Sessions/Index', [
             'sessions' => $sessions,
-            'filters' => $request->only(['search', 'from', 'to'])
+            'stats' => $stats,
+            'filters' => $request->only([
+                'search',
+                'from',
+                'to',
+            ]),
         ]);
     }
 
@@ -66,6 +94,11 @@ class CaseSessionController extends Controller
             'session_result' => 'nullable|string|max:500' ,
             'next_session' => 'nullable|date|gt:session_date'
         ]) ;
+        $alreadySessionCreated = CaseSession::where('case_id' , $request->case_id)
+            ->where('session_date' ,$request->session_date )->first();
+        if($alreadySessionCreated){
+            return redirect()->back()->with(['error' => 'هذة االجلسة تم إنشائها من قبل']) ;
+        }
         $session = CaseSession::create($validated) ;
         // update next session
         $case = $session->case;
@@ -101,12 +134,29 @@ class CaseSessionController extends Controller
             'next_session' => 'nullable|date'
         ]) ;
         $session->update($validated) ;
+        if (!empty($validated['next_session'])) {
+            $nextSession = CaseSession::where('case_id', $session->case_id)
+                ->where('id', '!=', $session->id)
+                ->whereDate('session_date', '>', $session->session_date)
+                ->orderBy('session_date')
+                ->first();
 
+            if ($nextSession) {
+                $nextSession->update([
+                    'session_date' => $validated['next_session'],
+                ]);
+            } else {
+                CaseSession::create([
+                    'case_id'      => $session->case_id,
+                    'session_date' => $validated['next_session'],
+                ]);
+            }
+        }
         $case = $session->case;
         $futureSessions = $case->sessions()->where('session_date', '>=', now())->orderBy('session_date')->first();
         $case->next_session = $futureSessions?->session_date;
         $case->save();
-
+        // CaseSession::create([]);
         return redirect()->back()->with('success' , 'تم تعديل بيانات الجلسة بنجاح') ;
     }
 

@@ -1,20 +1,31 @@
 <?php
 
-namespace App\Http\Controllers\Dashboard ;
+namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
+use App\Models\Setting;
 
 class SettingController extends Controller
 {
     public function index()
     {
+        $user = auth()->user();
+
         return Inertia::render('Profile/Index', [
             'settings' => Setting::first(),
-            'user'     => auth()->user()->only(['name', 'email', 'phone']),
+            // مش بنستخدم ->only() على الموديل لأنها مش method
+            // أصلية في Eloquent (دي method خاصة بـ Request/Collection)،
+            // بنبني الأراي يدوياً بدل ما نعتمد على method ممكن
+            // ترمي خطأ أو ترجّع نتيجة غير متوقعة.
+            'user' => [
+                'name'  => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+            ],
         ]);
     }
 
@@ -36,7 +47,7 @@ class SettingController extends Controller
         ]);
 
         Setting::updateOrCreate(
-            [],
+            ['id' => 1],
             $validated
         );
 
@@ -58,15 +69,14 @@ class SettingController extends Controller
         return back()->with('success', 'تم تحديث البيانات الشخصية بنجاح');
     }
 
-
     public function savePassword(Request $request)
     {
         $request->validate([
-            'current_password'=> 'required',
-            'password'        => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            'current_password' => 'required',
+            'password'         => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ]);
 
-        if (!Hash::check($request->current_password, auth()->user()->password)) {
+        if (! Hash::check($request->current_password, auth()->user()->password)) {
             return back()->withErrors([
                 'current_password' => 'كلمة المرور الحالية غير صحيحة',
             ]);
@@ -78,5 +88,4 @@ class SettingController extends Controller
 
         return back()->with('success', 'تم تغيير كلمة المرور بنجاح');
     }
-
 }

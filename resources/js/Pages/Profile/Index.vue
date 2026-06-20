@@ -308,16 +308,22 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, watch } from 'vue'
 import { Head, useForm } from '@inertiajs/vue3'
 import DashboardLayout from '@/Layouts/DashboardLayout.vue'
 import { toast } from 'vue-sonner'
 
 // ── Props ──────────────────────────────────────────
 const props = defineProps({
-  settings: Object, // بيانات المكتب المحفوظة
+  settings: Object, // بيانات المكتب المحفوظة (ممكن تيجي null لو لسه مفيش سجل)
   user:     Object, // بيانات المستخدم الحالي
 })
+
+// ── Helper: تنسيق التاريخ لـ input[type="date"] ─────
+// لو Laravel رجّع التاريخ بصيغة ISO كاملة فيها وقت (مثلاً
+// "2024-01-15T00:00:00.000000Z") فالـ input[type=date] هيرفضها
+// ويفضل فاضي. بنقصّ أول 10 خانات بس (YYYY-MM-DD).
+const formatDate = (value) => (value ? String(value).slice(0, 10) : '')
 
 // ── Tabs ───────────────────────────────────────────
 const activeTab = ref('office')
@@ -340,13 +346,37 @@ const officeForm = useForm({
   office_email:  props.settings?.office_email  || '',
   website:       props.settings?.website       || '',
   bar_number:    props.settings?.bar_number    || '',
-  bar_date:      props.settings?.bar_date      || '',
+  bar_date:      formatDate(props.settings?.bar_date),
   bar_degree:    props.settings?.bar_degree    || '',
   bar_status:    props.settings?.bar_status    || 'مشتغل',
 })
 
+// مهم جداً: useForm بياخد قيمه الأولية وقت ما الكومبوننت يتعمله
+// mount بس. لو الـ props اتغيّرت بعد كذا (partial reload بعد
+// الحفظ، أو navigation من غير remount كامل للكومبوننت) الفورم
+// مش هيتحدّث لوحده. الـ watch ده بيضمن إن أي تحديث في الـ props
+// ينعكس على الفورم فوراً.
+watch(
+  () => props.settings,
+  (val) => {
+    officeForm.office_name   = val?.office_name   || ''
+    officeForm.office_phone  = val?.office_phone  || ''
+    officeForm.mobile        = val?.mobile        || ''
+    officeForm.address       = val?.address       || ''
+    officeForm.working_hours = val?.working_hours || ''
+    officeForm.tax_number    = val?.tax_number    || ''
+    officeForm.office_email  = val?.office_email  || ''
+    officeForm.website       = val?.website       || ''
+    officeForm.bar_number    = val?.bar_number    || ''
+    officeForm.bar_date      = formatDate(val?.bar_date)
+    officeForm.bar_degree    = val?.bar_degree    || ''
+    officeForm.bar_status    = val?.bar_status    || 'مشتغل'
+  },
+  { deep: true }
+)
+
 const saveOffice = () => {
-  officeForm.post(route('settings.office'), {
+  officeForm.post('/settings/office', {
     onSuccess: () => toast.success('تم حفظ بيانات المكتب بنجاح'),
     onError:   () => toast.error('حدث خطأ أثناء الحفظ'),
   })
@@ -359,8 +389,18 @@ const personalForm = useForm({
   phone: props.user?.phone || '',
 })
 
+watch(
+  () => props.user,
+  (val) => {
+    personalForm.name  = val?.name  || ''
+    personalForm.email = val?.email || ''
+    personalForm.phone = val?.phone || ''
+  },
+  { deep: true }
+)
+
 const savePersonal = () => {
-  personalForm.put(route('settings.personal'), {
+  personalForm.put('/settings/personal', {
     onSuccess: () => toast.success('تم تحديث البيانات الشخصية بنجاح'),
     onError:   () => toast.error('حدث خطأ أثناء الحفظ'),
   })
@@ -376,7 +416,7 @@ const passwordForm = useForm({
 const showPasswords = reactive({ current: false, new: false, confirm: false })
 
 const savePassword = () => {
-  passwordForm.put(route('settings.password'), {
+  passwordForm.put('/settings/password', {
     onSuccess: () => {
       toast.success('تم تغيير كلمة المرور بنجاح')
       passwordForm.reset()

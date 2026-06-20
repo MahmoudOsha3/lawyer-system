@@ -14,7 +14,7 @@ class CasePaymentUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'amount' => 'required|integer|min:1',
+            'amount' => 'required|numeric|min:1',
             'payment_date' => 'required|date' ,
             'notes' => 'nullable|string|max:500'
         ];

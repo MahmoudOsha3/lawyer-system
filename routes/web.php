@@ -36,6 +36,7 @@ Route::group(['middleware'=> 'auth'], function () {
     Route::put('/settings/personal', [SettingController::class, 'savePersonal'])->name('settings.personal');
     Route::put('/settings/password', [SettingController::class, 'savePassword'])->name('settings.password');
 
+    Route::get('/profile', [SettingController::class, 'index'])->name('profile.index');
 
     Route::get('/notifications',             [NotificationController::class, 'index']);
     Route::patch('/notifications/read-all',  [NotificationController::class, 'markAllAsRead']);
@@ -45,6 +46,4 @@ Route::group(['middleware'=> 'auth'], function () {
 
 });
 
-Route::get('/profile', function () {
-    return Inertia::render('Profile/Index');
-})->name('profile.index');
+

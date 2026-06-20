@@ -18,7 +18,7 @@
                     <div class="flex items-start justify-between mb-3">
                         <div>
                             <p class="stat-label text-[10px] font-black uppercase tracking-widest mb-2">إجمالي الجلسات</p>
-                            <p class="text-3xl font-black stat-total-num leading-none">{{ sessionsData.length }}</p>
+                            <p class="text-3xl font-black stat-total-num leading-none">{{ stats.total_sessions }}</p>
                         </div>
                         <div class="stat-icon-wrap stat-total-icon w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -37,7 +37,7 @@
                     <div class="flex items-start justify-between mb-3">
                         <div>
                             <p class="stat-label text-[10px] font-black uppercase tracking-widest mb-2 stat-completed-label">جلسات تمت</p>
-                            <p class="text-3xl font-black stat-completed-num leading-none">{{ completedSessions }}</p>
+                            <p class="text-3xl font-black stat-completed-num leading-none">{{ stats.completed_sessions  }}</p>
                         </div>
                         <div class="stat-icon-wrap stat-completed-icon w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -56,7 +56,7 @@
                     <div class="flex items-start justify-between mb-3">
                         <div>
                             <p class="stat-label text-[10px] font-black uppercase tracking-widest mb-2 stat-pending-label">جلسات متبقية</p>
-                            <p class="text-3xl font-black stat-pending-num leading-none">{{ pendingSessions }}</p>
+                            <p class="text-3xl font-black stat-pending-num leading-none">{{ stats.pending_sessions }}</p>
                         </div>
                         <div class="stat-icon-wrap stat-pending-icon w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -462,7 +462,8 @@ import DashboardLayout from '@/Layouts/DashboardLayout.vue'
 import { toast } from 'vue-sonner'
 
 const props = defineProps({
-    sessions: Object, // Laravel Paginated Object
+    sessions: Object,
+    stats: Object,
 })
 
 // ── State ────────────────────────────────────────────────────────────────────
@@ -537,9 +538,10 @@ const toggleResult = (key) => {
 
 const openEditModal = (session) => {
     editModal.session          = session
-    sessionForm.session_date   = session.session_date   || ''
+    sessionForm.session_date   = session.session_date ? session.session_date.substring(0, 10) : ''
     sessionForm.session_result = session.session_result || ''
-    sessionForm.next_session   = session.next_session   || ''
+    sessionForm.next_session   = sessionForm.next_session = session.next_session ? session.next_session.substring(0, 10)
+        : ''
     editModal.show             = true
 }
 

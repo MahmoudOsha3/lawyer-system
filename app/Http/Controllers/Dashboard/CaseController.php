@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Cases\CaseStoreRequest;
 use App\Models\Cases;
+use App\Models\CaseSession;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -42,7 +43,11 @@ class CaseController extends Controller
 
     public function store(CaseStoreRequest $request)
     {
-        Cases::create($request->validated()) ;
+        $case = Cases::create($request->validated()) ;
+        CaseSession::create([
+            'case_id' => $case->id ,
+            'session_date' => $case->next_session ,
+        ]) ;
         return redirect()->back() ;
     }
 

@@ -25,7 +25,7 @@ class CaseExpenseController extends Controller
         $validated = $request->validate([
             'case_id' => 'required|exists:cases,id' ,
             'title' => 'required|string|max:255' ,
-            'amount' => 'required|integer|min:1',
+            'amount' => 'required|numeric|min:1',
             'expense_date' => 'required|date' ,
             'notes' => 'nullable|string|max:500'
         ]) ;
@@ -47,7 +47,7 @@ class CaseExpenseController extends Controller
     {
         $validated = $request->validate([
             'title'        => 'required|string|max:255',
-            'amount'       => 'required|integer|min:1',
+            'amount'       => 'required|numeric|min:1',
             'expense_date' => 'required|date',
             'notes'        => 'nullable|string|max:500',
             'status'       => 'nullable|in:pending,paid',
