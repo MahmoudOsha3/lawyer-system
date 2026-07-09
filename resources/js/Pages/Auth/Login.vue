@@ -200,7 +200,7 @@
           </div>
           <p class="text-[#a89c8a] text-xs font-medium">
             مشكلة في الدخول؟
-            <a href="https://wa.me/201234567890" target="_blank" class="text-[#b89428]/70 hover:text-[#b89428] font-bold transition-colors mr-1">
+            <a href="https://wa.me/201201955377" target="_blank" class="text-[#b89428]/70 hover:text-[#b89428] font-bold transition-colors mr-1">
               تواصل مع الدعم الفني
             </a>
           </p>
