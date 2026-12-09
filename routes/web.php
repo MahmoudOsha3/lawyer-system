@@ -24,6 +24,7 @@ Route::middleware(['auth', 'platform.admin'])->prefix('admin')->name('admin.')->
     Route::post('/workspaces', [WorkspaceController::class, 'store'])->name('workspaces.store');
     Route::put('/workspaces/{workspace}', [WorkspaceController::class, 'update'])->name('workspaces.update');
     Route::post('/workspaces/{workspace}/users', [WorkspaceController::class, 'addUser'])->name('workspaces.users.store');
+    Route::put('/password', [SettingController::class, 'savePassword'])->name('password.update');
 });
 
 Route::post('logout', [AuthController::class, 'logout'])

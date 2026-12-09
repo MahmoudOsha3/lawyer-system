@@ -14,6 +14,10 @@
         </div>
 
         <div class="flex items-center gap-3">
+          <button type="button" @click="openPasswordModal"
+            class="rounded-xl border border-white/15 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10">
+            تغيير كلمة المرور
+          </button>
           <button type="button" @click="showCreateModal = true"
             class="rounded-xl bg-indigo-400 px-5 py-3 text-sm font-black text-slate-950 shadow-lg shadow-indigo-950/30 transition hover:bg-indigo-300">
             <span class="ml-2 text-lg">+</span>
@@ -210,6 +214,55 @@
       </section>
     </div>
 
+    <div v-if="showPasswordModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      @click.self="closePasswordModal">
+      <section role="dialog" aria-modal="true" aria-labelledby="password-title"
+        class="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div class="flex items-start justify-between border-b border-slate-100 px-6 py-5">
+          <div>
+            <h2 id="password-title" class="text-xl font-black text-slate-900">تغيير كلمة مرور حساب الإدارة</h2>
+            <p class="mt-1 text-sm text-slate-500">أدخل كلمة المرور الحالية ثم اختر كلمة مرور جديدة.</p>
+          </div>
+          <button type="button" aria-label="إغلاق" @click="closePasswordModal"
+            class="rounded-lg px-3 py-1 text-2xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700">×</button>
+        </div>
+
+        <form class="space-y-4 p-6" @submit.prevent="changePassword">
+          <label class="block text-sm font-bold text-slate-700">
+            كلمة المرور الحالية
+            <input v-model="passwordForm.current_password" required type="password" autocomplete="current-password"
+              class="mt-2 w-full rounded-xl border-slate-200 bg-slate-50">
+            <span v-if="passwordForm.errors.current_password" class="mt-1 block text-xs text-rose-600">
+              {{ passwordForm.errors.current_password }}
+            </span>
+          </label>
+          <label class="block text-sm font-bold text-slate-700">
+            كلمة المرور الجديدة
+            <input v-model="passwordForm.password" required type="password" minlength="8" autocomplete="new-password"
+              class="mt-2 w-full rounded-xl border-slate-200 bg-slate-50">
+            <span v-if="passwordForm.errors.password" class="mt-1 block text-xs text-rose-600">
+              {{ passwordForm.errors.password }}
+            </span>
+          </label>
+          <label class="block text-sm font-bold text-slate-700">
+            تأكيد كلمة المرور الجديدة
+            <input v-model="passwordForm.password_confirmation" required type="password" minlength="8" autocomplete="new-password"
+              class="mt-2 w-full rounded-xl border-slate-200 bg-slate-50">
+          </label>
+          <div class="flex justify-end gap-3 border-t border-slate-100 pt-5">
+            <button type="button" @click="closePasswordModal"
+              class="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">
+              إلغاء
+            </button>
+            <button type="submit" :disabled="passwordForm.processing"
+              class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-black text-white hover:bg-indigo-700 disabled:opacity-50">
+              {{ passwordForm.processing ? 'جارٍ التحديث...' : 'حفظ كلمة المرور' }}
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <div v-if="selectedWorkspace" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
       @click.self="selectedWorkspaceId = null">
       <section role="dialog" aria-modal="true" aria-labelledby="details-title"
@@ -308,6 +361,7 @@ const props = defineProps({
 const page = usePage()
 const search = ref('')
 const showCreateModal = ref(false)
+const showPasswordModal = ref(false)
 const selectedWorkspaceId = ref(null)
 const selectedWorkspace = computed(() => props.workspaces.find((workspace) => workspace.id === selectedWorkspaceId.value) || null)
 
@@ -320,6 +374,11 @@ const createForm = useForm({
 })
 const detailsForm = useForm({ name: '', status: 'unpaid' })
 const memberForm = useForm({ name: '', email: '', password: '' })
+const passwordForm = useForm({
+  current_password: '',
+  password: '',
+  password_confirmation: '',
+})
 
 const filteredWorkspaces = computed(() => {
   const term = search.value.trim().toLocaleLowerCase()
@@ -372,6 +431,19 @@ const formatDate = (date) => new Date(date).toLocaleDateString('ar-EG', {
 const closeModals = () => {
   showCreateModal.value = false
   selectedWorkspaceId.value = null
+  closePasswordModal()
+}
+
+const openPasswordModal = () => {
+  passwordForm.reset()
+  passwordForm.clearErrors()
+  showPasswordModal.value = true
+}
+
+const closePasswordModal = () => {
+  showPasswordModal.value = false
+  passwordForm.reset()
+  passwordForm.clearErrors()
 }
 
 const openDetails = (workspace) => {
@@ -406,6 +478,13 @@ const addUser = () => {
   memberForm.post(`/admin/workspaces/${selectedWorkspace.value.id}/users`, {
     preserveScroll: true,
     onSuccess: () => memberForm.reset(),
+  })
+}
+
+const changePassword = () => {
+  passwordForm.put('/admin/password', {
+    preserveScroll: true,
+    onSuccess: closePasswordModal,
   })
 }
 

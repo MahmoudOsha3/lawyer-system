@@ -6,6 +6,7 @@ use App\Models\Client;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class WorkspaceIsolationTest extends TestCase
@@ -72,6 +73,26 @@ class WorkspaceIsolationTest extends TestCase
         $this->actingAs($user)
             ->get('/admin/workspaces')
             ->assertOk();
+    }
+
+    public function test_platform_admin_can_change_their_own_password_from_the_admin_panel(): void
+    {
+        $workspace = Workspace::create(['name' => 'Office', 'status' => 'paid']);
+        $user = $this->userInWorkspace($workspace, [
+            'password' => Hash::make('CurrentPassword123'),
+        ]);
+        $user->is_platform_admin = true;
+        $user->save();
+
+        $this->actingAs($user)
+            ->put('/admin/password', [
+                'current_password' => 'CurrentPassword123',
+                'password' => 'NewPassword456',
+                'password_confirmation' => 'NewPassword456',
+            ])
+            ->assertRedirect();
+
+        $this->assertTrue(Hash::check('NewPassword456', $user->fresh()->password));
     }
 
     public function test_office_settings_update_only_the_current_workspace_primary_color(): void
