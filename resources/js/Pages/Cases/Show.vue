@@ -2,13 +2,13 @@
   <Head :title="'قضية رقم: ' + legalCase.case_number" />
 
   <DashboardLayout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-0 pb-20">
+    <div class="w-full pb-20">
 
       <!-- Top Bar -->
       <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
         <div>
           <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
-            <Link href="/cases" class="hover:text-[#d4af37] transition-colors">القضايا</Link>
+            <Link href="/cases" class="hover:text-[var(--workspace-primary)] transition-colors">القضايا</Link>
             <span>›</span>
             <span class="text-slate-600 dark:text-slate-300">{{ legalCase.case_number }}</span>
           </div>
@@ -28,7 +28,7 @@
             <i class="fas fa-calendar-plus text-xs"></i> إضافة جلسة
           </button>
           <button @click="openModal('payment')"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-[#d4af37] text-[#1e272e] hover:bg-[#b8962d] transition-all">
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] hover:bg-[var(--workspace-primary-dark)] transition-all">
             <i class="fas fa-coins text-xs"></i> تسجيل دفعة
           </button>
           <button @click="openModal('file')"
@@ -78,7 +78,7 @@
       <div class="flex gap-0 border-b border-slate-200 dark:border-white/5 mb-5">
         <button v-for="tab in tabs" :key="tab.key" @click="activeTab = tab.key"
           :class="activeTab === tab.key
-            ? 'border-b-2 border-[#d4af37] text-[#b8962d] dark:text-[#d4af37]'
+            ? 'border-b-2 border-[var(--workspace-primary)] text-[var(--workspace-primary-dark)] dark:text-[var(--workspace-primary)]'
             : 'text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 border-b-2 border-transparent'"
           class="px-5 py-2.5 text-xs transition-all -mb-px font-bold">
           {{ tab.label }}
@@ -267,7 +267,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a :href="'/case-file/download/' + f.id" target="_blank" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all">
+                    <a :href="'/case-file/download/' + f.id" target="_blank" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all">
                     <i class="fas fa-download text-xs"></i>
                     </a>
                     <button @click="openConfirmDelete('file', f.id, 'المستند ' + f.title)" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-red-500 hover:border-red-300 dark:hover:border-red-500/40 transition-all">
@@ -344,7 +344,7 @@
                 </div>
               </div>
               <Link :href="`/clients/${legalCase.client_id}`"
-                class="mt-3 w-full flex items-center justify-center gap-2 text-xs font-medium text-[#b8962d] border border-amber-200 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 rounded-xl py-2 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors">
+                class="mt-3 w-full flex items-center justify-center gap-2 text-xs font-medium text-[var(--workspace-primary-dark)] border border-amber-200 dark:border-amber-500/20 bg-amber-50 dark:bg-amber-500/10 rounded-xl py-2 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors">
                 عرض ملف الموكل <i class="fas fa-external-link-alt text-[10px]"></i>
               </Link>
             </div>
@@ -390,7 +390,7 @@
 
           <div class="flex gap-3 pt-2">
             <button type="button" @click="closeModal" class="flex-1 py-3 text-xs font-bold text-slate-500 bg-slate-50 dark:bg-white/5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 transition-all">إلغاء</button>
-            <button type="submit" :disabled="isProcessing" class="flex-[2] py-3 bg-[#d4af37] text-[#1e272e] font-bold rounded-xl hover:bg-[#b8962d] transition-all flex items-center justify-center gap-2 disabled:opacity-60">
+            <button type="submit" :disabled="isProcessing" class="flex-[2] py-3 bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] font-bold rounded-xl hover:bg-[var(--workspace-primary-dark)] transition-all flex items-center justify-center gap-2 disabled:opacity-60">
               <i v-if="isProcessing" class="fas fa-spinner fa-spin text-xs"></i>
               <i v-else class="fas fa-save text-xs"></i>
               {{ modals.type.startsWith('edit') ? 'حفظ التعديلات' : 'حفظ البيانات' }}
@@ -659,7 +659,7 @@ const statusPill = (s) => {
 <style scoped>
 .form-label { display: block; font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.375rem; letter-spacing: 0.08em; }
 .form-input { width: 100%; background-color: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 0.625rem; padding: 0.75rem 0.875rem; font-size: 0.875rem; outline: none; transition: all 0.2s; color: #1e293b; }
-.form-input:focus { border-color: #d4af37; background-color: #fff; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); }
+.form-input:focus { border-color: var(--workspace-primary); background-color: #fff; box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1); }
 :where(.dark) .form-input { background-color: rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.08); color: white; }
-:where(.dark) .form-input:focus { border-color: #d4af37; background-color: rgba(0,0,0,0.3); }
+:where(.dark) .form-input:focus { border-color: var(--workspace-primary); background-color: rgba(0,0,0,0.3); }
 </style>

@@ -7,6 +7,8 @@ use App\Models\CaseFile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Throwable;
 
 class CaseFileController extends Controller
 {
@@ -24,7 +26,10 @@ class CaseFileController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'case_id' => 'required|exists:cases,id',
+            'case_id' => [
+                'required',
+                Rule::exists('cases', 'id')->where('workspace_id', $request->user()->workspace_id),
+            ],
             'file' => 'required|file|max:3072',
             'title' => 'required|string|min:3|max:40'
         ]) ;
@@ -32,12 +37,28 @@ class CaseFileController extends Controller
         if ($request->hasFile('file')) {
             $uploadedFile = $request->file('file');
             $fileName = Str::uuid() . '.' . $uploadedFile->getClientOriginalExtension();
-            $uploadedFile->storeAs($request->case_id , $fileName, 'files');
-            CaseFile::create([
-                'case_id' => $request->case_id ,
-                'file' => $request->case_id .'/'. $fileName ,
-                'title' => $request->title
-            ]) ;
+            $filePath = $request->user()->workspace_id . '/' . $request->case_id . '/' . $fileName;
+            $storedPath = $uploadedFile->storeAs(
+                dirname($filePath),
+                $fileName,
+                'private_files'
+            );
+
+            if (! $storedPath) {
+                throw new \RuntimeException('Unable to store the uploaded case file.');
+            }
+
+            try {
+                CaseFile::create([
+                    'case_id' => $request->case_id,
+                    'file' => $filePath,
+                    'title' => $request->title,
+                ]);
+            } catch (Throwable $exception) {
+                Storage::disk('private_files')->delete($filePath);
+                throw $exception;
+            }
+
             return back()->with('success' , 'تم رفع الملف بنجاح') ;
 
         }
@@ -63,6 +84,7 @@ class CaseFileController extends Controller
 
     public function destroy(CaseFile $caseFile)
     {
+        Storage::disk('private_files')->delete($caseFile->file);
         if (Storage::disk('files')->exists($caseFile->file)) {
             Storage::disk('files')->delete($caseFile->file);
         }
@@ -73,11 +95,14 @@ class CaseFileController extends Controller
 
     public function download(CaseFile $caseFile)
     {
-        if (!Storage::disk('files')->exists($caseFile->file))
-        {
+        $disk = Storage::disk('private_files')->exists($caseFile->file)
+            ? 'private_files'
+            : 'files';
+
+        if (! Storage::disk($disk)->exists($caseFile->file)) {
             return back()->with('error', 'الملف غير موجود');
         }
         $fileName = $caseFile->title . '.' . pathinfo($caseFile->file, PATHINFO_EXTENSION);
-        return Storage::disk('files')->download($caseFile->file, $fileName);
+        return Storage::disk($disk)->download($caseFile->file, $fileName);
     }
 }

@@ -2,7 +2,7 @@
   <Head title="إدارة الموكلين" />
 
   <DashboardLayout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-0 py-6">
+    <div class="w-full py-6">
 
       <!-- ── Header ── -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -11,7 +11,7 @@
           <p class="text-xs font-bold text-slate-400 mt-1">سجل البيانات القانونية وسجلات التواصل الخاصة بالموكلين</p>
         </div>
         <button @click="openAddModal"
-          class="inline-flex items-center gap-2 bg-[#d4af37] hover:bg-[#b8962d] text-[#1e272e] px-5 py-2.5 rounded-xl font-black text-sm shadow-lg shadow-[#d4af37]/20 transition-all">
+          class="inline-flex items-center gap-2 bg-[var(--workspace-primary)] hover:bg-[var(--workspace-primary-dark)] text-[var(--workspace-primary-contrast)] px-5 py-2.5 rounded-xl font-black text-sm shadow-lg shadow-[var(--workspace-primary)]/20 transition-all">
           <i class="fas fa-user-plus"></i> إضافة موكل جديد
         </button>
       </div>
@@ -52,7 +52,7 @@
       <div class="bg-white dark:bg-[#111827] border border-slate-100 dark:border-white/5 rounded-2xl p-4 mb-5 shadow-sm">
         <div class="relative">
           <i class="fas fa-search absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
-          <i v-if="isSearching" class="fas fa-spinner fa-spin absolute left-3.5 top-1/2 -translate-y-1/2 text-[#d4af37] text-sm pointer-events-none"></i>
+          <i v-if="isSearching" class="fas fa-spinner fa-spin absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--workspace-primary)] text-sm pointer-events-none"></i>
           <button v-if="search && !isSearching" @click="clearSearch"
             class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-slate-500 hover:bg-red-100 hover:text-red-500 transition-all">
             <i class="fas fa-times text-[9px]"></i>
@@ -102,24 +102,24 @@
           <div class="px-4 py-3 space-y-2.5">
 
             <div class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-              <i class="fas fa-phone-alt text-[10px] text-[#d4af37] w-3.5 flex-shrink-0"></i>
+              <i class="fas fa-phone-alt text-[10px] text-[var(--workspace-primary)] w-3.5 flex-shrink-0"></i>
               {{ client.phone }}
               <span v-if="client.phone2" class="text-slate-400 font-bold">/ {{ client.phone2 }}</span>
             </div>
 
             <div v-if="client.email" class="flex items-center gap-2 text-[11px] font-bold text-slate-400 font-mono">
-              <i class="fas fa-envelope text-[10px] text-[#d4af37] w-3.5 flex-shrink-0"></i>
+              <i class="fas fa-envelope text-[10px] text-[var(--workspace-primary)] w-3.5 flex-shrink-0"></i>
               {{ client.email }}
             </div>
 
             <div v-if="client.job || client.national_id" class="flex items-center gap-2">
-              <i class="fas fa-briefcase text-[10px] text-[#d4af37] w-3.5 flex-shrink-0"></i>
+              <i class="fas fa-briefcase text-[10px] text-[var(--workspace-primary)] w-3.5 flex-shrink-0"></i>
               <span v-if="client.job" class="text-xs font-bold text-slate-600 dark:text-slate-300">{{ client.job }}</span>
               <span v-if="client.national_id" class="text-[10px] font-mono text-slate-400">{{ client.national_id }}</span>
             </div>
 
             <div v-if="client.address" class="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-              <i class="fas fa-map-marker-alt text-[10px] text-[#d4af37] w-3.5 flex-shrink-0"></i>
+              <i class="fas fa-map-marker-alt text-[10px] text-[var(--workspace-primary)] w-3.5 flex-shrink-0"></i>
               <span class="truncate">{{ client.address }}</span>
             </div>
 
@@ -128,7 +128,7 @@
           <!-- Card Footer -->
           <div class="flex items-center gap-2 px-4 pb-4">
             <Link :href="`/clients/${client.id}`"
-              class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-black border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/40 transition-all">
+              class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-black border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/40 transition-all">
               <i class="fas fa-id-card text-[10px]"></i> الملف
             </Link>
             <button @click="openEditModal(client)"
@@ -194,7 +194,7 @@
                 <td class="px-5 py-4">
                   <div class="flex flex-col gap-1.5">
                     <div class="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300">
-                      <i class="fas fa-phone-alt text-[10px] text-[#d4af37]"></i>
+                      <i class="fas fa-phone-alt text-[10px] text-[var(--workspace-primary)]"></i>
                       {{ client.phone }}
                     </div>
                     <div v-if="client.phone2" class="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -214,7 +214,7 @@
 
                 <td class="px-5 py-4 max-w-[180px]">
                   <div class="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">
-                    <i class="fas fa-map-marker-alt text-[10px] text-[#d4af37] flex-shrink-0"></i>
+                    <i class="fas fa-map-marker-alt text-[10px] text-[var(--workspace-primary)] flex-shrink-0"></i>
                     <span class="truncate" :title="client.address">{{ client.address || 'غير مسجل' }}</span>
                   </div>
                 </td>
@@ -222,7 +222,7 @@
                 <td class="px-5 py-4">
                   <div class="flex items-center justify-center gap-1.5">
                     <Link :href="`/clients/${client.id}`"
-                      class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all"
+                      class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all"
                       title="عرض الملف">
                       <i class="fas fa-id-card text-xs"></i>
                     </Link>
@@ -263,7 +263,7 @@
         <div class="flex items-center gap-1.5">
           <Link v-if="clients.prev_page_url"
             :href="clients.prev_page_url + searchSuffix" preserve-state
-            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
             <i class="fas fa-chevron-right"></i>
           </Link>
           <template v-for="page in paginationPages" :key="page">
@@ -271,15 +271,15 @@
             <Link v-else
               :href="clients.path + '?page=' + page + searchSuffix" preserve-state
               :class="page === clients.current_page
-                ? 'bg-[#d4af37] text-[#1e272e] border-[#d4af37]'
-                : 'border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30'"
+                ? 'bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] border-[var(--workspace-primary)]'
+                : 'border-slate-200 dark:border-white/10 text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30'"
               class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-black transition-all">
               {{ page }}
             </Link>
           </template>
           <Link v-if="clients.next_page_url"
             :href="clients.next_page_url + searchSuffix" preserve-state
-            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
             <i class="fas fa-chevron-left"></i>
           </Link>
         </div>
@@ -363,7 +363,7 @@
               إلغاء
             </button>
             <button type="submit" :disabled="form.processing"
-              class="flex-[2] py-3 bg-[#d4af37] text-[#1e272e] font-black rounded-xl hover:bg-[#b8962d] transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[#d4af37]/20">
+              class="flex-[2] py-3 bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] font-black rounded-xl hover:bg-[var(--workspace-primary-dark)] transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[var(--workspace-primary)]/20">
               <i v-if="form.processing" class="fas fa-spinner fa-spin text-xs"></i>
               <i v-else class="fas fa-check-circle text-xs"></i>
               {{ isEdit ? 'تحديث البيانات' : 'حفظ الموكل' }}
@@ -546,16 +546,16 @@ const confirmDelete = () => {
   width: 100%;
 }
 .filter-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .filter-input {
   background-color: rgba(0, 0, 0, 0.2);
   border-color: rgba(255, 255, 255, 0.08);
   color: white;
 }
-:where(.dark) .filter-input:focus { border-color: #d4af37; }
+:where(.dark) .filter-input:focus { border-color: var(--workspace-primary); }
 
 .form-label {
   display: block;
@@ -579,9 +579,9 @@ const confirmDelete = () => {
   color: #1e293b;
 }
 .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .form-input {
   background-color: rgba(0, 0, 0, 0.2);
@@ -589,7 +589,7 @@ const confirmDelete = () => {
   color: white;
 }
 :where(.dark) .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: rgba(0, 0, 0, 0.3);
 }
 </style>

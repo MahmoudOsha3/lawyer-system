@@ -3,6 +3,7 @@
 namespace App\Http\Requests\CasePayment;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CasePaymentStoreRequest extends FormRequest
 {
@@ -15,7 +16,10 @@ class CasePaymentStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'case_id' => 'required|exists:cases,id' ,
+            'case_id' => [
+                'required',
+                Rule::exists('cases', 'id')->where('workspace_id', $this->user()->workspace_id),
+            ],
             'amount' => 'required|numeric|min:1',
             'payment_date' => 'required|date' ,
             'notes' => 'nullable|string|max:500'

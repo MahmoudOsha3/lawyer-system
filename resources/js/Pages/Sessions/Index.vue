@@ -2,7 +2,7 @@
     <Head title="إدارة الجلسات" />
 
     <DashboardLayout>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-6">
+        <div class="w-full pb-20 pt-6">
 
             <!-- ── Header ── -->
             <div class="mb-6">
@@ -141,7 +141,7 @@
                                 <td class="px-5 py-4">
                                     <p class="text-sm font-black text-slate-700 dark:text-white">{{ session.case?.client?.name }}</p>
                                     <Link :href="`/cases/${session.case_id}`"
-                                        class="text-xs font-bold text-blue-500 hover:text-[#d4af37] transition-colors inline-flex items-center gap-1 mt-0.5">
+                                        class="text-xs font-bold text-blue-500 hover:text-[var(--workspace-primary)] transition-colors inline-flex items-center gap-1 mt-0.5">
                                         {{ session.case?.case_number }}
                                         <i class="fas fa-external-link-alt text-[9px]"></i>
                                     </Link>
@@ -193,7 +193,7 @@
                                 <td class="px-5 py-4">
                                     <div class="flex items-center justify-center gap-2">
                                         <Link :href="`/cases/${session.case_id}`"
-                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all"
+                                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all"
                                             title="تفاصيل القضية">
                                             <i class="fas fa-external-link-alt text-xs"></i>
                                         </Link>
@@ -231,14 +231,14 @@
                     </p>
                     <div class="flex items-center gap-1.5">
                         <Link v-if="sessions.prev_page_url" :href="sessions.prev_page_url" preserve-state
-                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
                             <i class="fas fa-chevron-right"></i>
                         </Link>
                         <span class="px-3 py-1.5 text-xs font-black text-slate-600 dark:text-white">
                             {{ sessions.current_page }} / {{ sessions.last_page }}
                         </span>
                         <Link v-if="sessions.next_page_url" :href="sessions.next_page_url" preserve-state
-                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
                             <i class="fas fa-chevron-left"></i>
                         </Link>
                     </div>
@@ -264,7 +264,7 @@
                         <div class="flex-1 min-w-0 ml-3">
                             <p class="text-sm font-black text-slate-800 dark:text-white truncate">{{ session.case?.client?.name }}</p>
                             <Link :href="`/cases/${session.case_id}`"
-                                class="text-xs font-bold text-blue-500 hover:text-[#d4af37] transition-colors inline-flex items-center gap-1 mt-0.5">
+                                class="text-xs font-bold text-blue-500 hover:text-[var(--workspace-primary)] transition-colors inline-flex items-center gap-1 mt-0.5">
                                 {{ session.case?.case_number }}
                                 <i class="fas fa-external-link-alt text-[9px]"></i>
                             </Link>
@@ -325,7 +325,7 @@
                     <!-- Card Actions -->
                     <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-white/5">
                         <Link :href="`/cases/${session.case_id}`"
-                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-[10px] font-black text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all">
+                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-[10px] font-black text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all">
                             <i class="fas fa-external-link-alt text-[9px]"></i>
                             القضية
                         </Link>
@@ -350,14 +350,14 @@
                     </p>
                     <div class="flex items-center gap-1.5">
                         <Link v-if="sessions.prev_page_url" :href="sessions.prev_page_url" preserve-state
-                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] transition-all text-xs">
+                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] transition-all text-xs">
                             <i class="fas fa-chevron-right"></i>
                         </Link>
                         <span class="px-2 text-xs font-black text-slate-600 dark:text-white">
                             {{ sessions.current_page }} / {{ sessions.last_page }}
                         </span>
                         <Link v-if="sessions.next_page_url" :href="sessions.next_page_url" preserve-state
-                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] transition-all text-xs">
+                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] transition-all text-xs">
                             <i class="fas fa-chevron-left"></i>
                         </Link>
                     </div>
@@ -408,7 +408,7 @@
                             إلغاء
                         </button>
                         <button type="submit" :disabled="sessionForm.processing"
-                            class="flex-[2] py-3 bg-[#d4af37] text-[#1e272e] font-black rounded-xl hover:bg-[#b8962d] transition-all flex items-center justify-center gap-2 disabled:opacity-60">
+                            class="flex-[2] py-3 bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] font-black rounded-xl hover:bg-[var(--workspace-primary-dark)] transition-all flex items-center justify-center gap-2 disabled:opacity-60">
                             <i v-if="sessionForm.processing" class="fas fa-spinner fa-spin text-xs"></i>
                             <i v-else class="fas fa-save text-xs"></i>
                             حفظ التعديلات
@@ -592,9 +592,9 @@ const confirmDelete = () => {
     width: 100%;
 }
 .filter-input:focus {
-    border-color: #d4af37;
+    border-color: var(--workspace-primary);
     background-color: #fff;
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .filter-input {
     background-color: rgba(0, 0, 0, 0.2);
@@ -602,7 +602,7 @@ const confirmDelete = () => {
     color: white;
 }
 :where(.dark) .filter-input:focus {
-    border-color: #d4af37;
+    border-color: var(--workspace-primary);
 }
 
 /* ── Form Inputs (Modal) ─────────────────────────────────────────────────── */
@@ -628,9 +628,9 @@ const confirmDelete = () => {
     color: #1e293b;
 }
 .form-input:focus {
-    border-color: #d4af37;
+    border-color: var(--workspace-primary);
     background-color: #fff;
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .form-input {
     background-color: rgba(0, 0, 0, 0.2);
@@ -638,7 +638,7 @@ const confirmDelete = () => {
     color: white;
 }
 :where(.dark) .form-input:focus {
-    border-color: #d4af37;
+    border-color: var(--workspace-primary);
     background-color: rgba(0, 0, 0, 0.3);
 }
 

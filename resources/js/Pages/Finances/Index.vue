@@ -2,7 +2,7 @@
   <Head title="الماليات" />
 
   <DashboardLayout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-0 py-6 space-y-5">
+    <div class="w-full py-6 space-y-5">
 
       <!-- ── Header ── -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -63,7 +63,7 @@
         <div class="flex border-b border-slate-100 dark:border-white/5">
           <button v-for="tab in tabs" :key="tab.key" @click="switchTab(tab.key)"
             :class="activeTab === tab.key
-              ? 'border-b-2 border-[#d4af37] text-[#b8962d] dark:text-[#d4af37] bg-[#FAEEDA]/30 dark:bg-amber-500/5'
+              ? 'border-b-2 border-[var(--workspace-primary)] text-[var(--workspace-primary-dark)] dark:text-[var(--workspace-primary)] bg-[#FAEEDA]/30 dark:bg-amber-500/5'
               : 'text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 border-b-2 border-transparent'"
             class="px-6 py-3.5 text-xs font-black transition-all -mb-px flex items-center gap-2">
             <i :class="tab.icon" class="text-[10px]"></i>
@@ -88,7 +88,7 @@
                 <input v-model="filters.to" type="date" class="filter-input pr-8 w-36" />
               </div>
               <button @click="applyFilters"
-                class="px-4 py-2 rounded-lg text-xs font-black bg-[#d4af37] text-[#1e272e] hover:bg-[#b8962d] transition-all">
+                class="px-4 py-2 rounded-lg text-xs font-black bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] hover:bg-[var(--workspace-primary-dark)] transition-all">
                 <i class="fas fa-search ml-1 text-[10px]"></i> تطبيق
               </button>
               <button @click="resetFilters"
@@ -127,7 +127,7 @@
               <!-- Footer -->
               <div class="flex items-center justify-between pt-2.5 border-t border-slate-200 dark:border-white/5">
                 <div class="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                  <i class="far fa-calendar-alt text-[#d4af37] text-[10px]"></i>
+                  <i class="far fa-calendar-alt text-[var(--workspace-primary)] text-[10px]"></i>
                   {{ formatDate(p.payment_date) }}
                 </div>
                 <p v-if="p.notes" class="text-[10px] font-bold text-slate-400 max-w-[140px] truncate">{{ p.notes }}</p>
@@ -178,14 +178,14 @@
             <p class="text-xs font-bold text-slate-400">عرض {{ payments.from }}–{{ payments.to }} من {{ payments.total }}</p>
             <div class="flex items-center gap-1.5">
               <a v-if="payments.prev_page_url" :href="payments.prev_page_url"
-                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
                 <i class="fas fa-chevron-right"></i>
               </a>
               <span class="px-3 text-xs font-black text-slate-600 dark:text-white">
                 {{ payments.current_page }} / {{ payments.last_page }}
               </span>
               <a v-if="payments.next_page_url" :href="payments.next_page_url"
-                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
                 <i class="fas fa-chevron-left"></i>
               </a>
             </div>
@@ -228,7 +228,7 @@
               </div>
               <!-- Footer: التاريخ -->
               <div class="flex items-center gap-1.5 pt-2.5 border-t border-slate-200 dark:border-white/5">
-                <i class="far fa-calendar-alt text-[#d4af37] text-[10px]"></i>
+                <i class="far fa-calendar-alt text-[var(--workspace-primary)] text-[10px]"></i>
                 <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">{{ formatDate(e.expense_date) }}</span>
               </div>
             </div>
@@ -290,14 +290,14 @@
             <p class="text-xs font-bold text-slate-400">عرض {{ caseExpenses.from }}–{{ caseExpenses.to }} من {{ caseExpenses.total }}</p>
             <div class="flex items-center gap-1.5">
               <a v-if="caseExpenses.prev_page_url" :href="caseExpenses.prev_page_url"
-                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
                 <i class="fas fa-chevron-right"></i>
               </a>
               <span class="px-3 text-xs font-black text-slate-600 dark:text-white">
                 {{ caseExpenses.current_page }} / {{ caseExpenses.last_page }}
               </span>
               <a v-if="caseExpenses.next_page_url" :href="caseExpenses.next_page_url"
-                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+                class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
                 <i class="fas fa-chevron-left"></i>
               </a>
             </div>
@@ -376,14 +376,14 @@ const formatNum = (val) => Number(val || 0).toLocaleString('ar-EG')
   color: #1e293b;
 }
 .filter-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .filter-input {
   background-color: rgba(0, 0, 0, 0.2);
   border-color: rgba(255, 255, 255, 0.08);
   color: white;
 }
-:where(.dark) .filter-input:focus { border-color: #d4af37; }
+:where(.dark) .filter-input:focus { border-color: var(--workspace-primary); }
 </style>

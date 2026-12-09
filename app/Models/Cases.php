@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToWorkspace;
 
 class Cases extends Model
 {
-    use HasFactory;
+    use BelongsToWorkspace, HasFactory;
 
     protected $fillable = [
         'client_id',
@@ -65,6 +66,11 @@ class Cases extends Model
 
     public function files() {
         return $this->hasMany(CaseFile::class, 'case_id');
+    }
+
+    protected function workspaceParentKeys(): array
+    {
+        return ['client_id' => Client::class];
     }
 
     // public function legalCase() {

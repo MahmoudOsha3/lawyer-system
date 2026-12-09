@@ -2,7 +2,7 @@
   <Head :title="'ملف الموكل | ' + client.name" />
 
   <DashboardLayout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-0 py-8 space-y-6">
+    <div class="w-full py-8 space-y-6">
 
       <!-- ── Header ── -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -13,7 +13,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
-              <Link href="/clients" class="hover:text-[#d4af37] transition-colors font-bold">الموكلين</Link>
+              <Link href="/clients" class="hover:text-[var(--workspace-primary)] transition-colors font-bold">الموكلين</Link>
               <span>›</span>
               <span class="text-slate-500 dark:text-slate-400 font-bold">ملف الموكل</span>
             </div>
@@ -23,7 +23,7 @@
         </div>
 
         <button @click="openAddCaseModal"
-          class="inline-flex items-center gap-2 bg-[#d4af37] hover:bg-[#b8962d] text-[#1e272e] px-5 py-2.5 rounded-xl font-black text-sm shadow-lg shadow-[#d4af37]/20 transition-all">
+          class="inline-flex items-center gap-2 bg-[var(--workspace-primary)] hover:bg-[var(--workspace-primary-dark)] text-[var(--workspace-primary-contrast)] px-5 py-2.5 rounded-xl font-black text-sm shadow-lg shadow-[var(--workspace-primary)]/20 transition-all">
           <i class="fas fa-plus-circle"></i> إضافة قضية جديدة
         </button>
       </div>
@@ -91,7 +91,7 @@
         <div class="h-2.5 bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
           <div
             class="h-full rounded-full transition-all duration-700"
-            :class="paymentPercent >= 80 ? 'bg-emerald-500' : paymentPercent >= 40 ? 'bg-[#d4af37]' : 'bg-red-500'"
+            :class="paymentPercent >= 80 ? 'bg-emerald-500' : paymentPercent >= 40 ? 'bg-[var(--workspace-primary)]' : 'bg-red-500'"
             :style="{ width: paymentPercent + '%' }">
           </div>
         </div>
@@ -108,7 +108,7 @@
         <div class="lg:col-span-1">
           <div class="bg-white dark:bg-[#111827] rounded-2xl border border-slate-100 dark:border-white/5 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-black/20 flex items-center gap-2">
-              <i class="fas fa-user-circle text-[#d4af37] text-sm"></i>
+              <i class="fas fa-user-circle text-[var(--workspace-primary)] text-sm"></i>
               <span class="text-sm font-black text-slate-800 dark:text-white">بيانات الموكل الأساسية</span>
             </div>
             <div class="divide-y divide-slate-50 dark:divide-white/5">
@@ -125,7 +125,7 @@
           <div class="bg-white dark:bg-[#111827] rounded-2xl border border-slate-100 dark:border-white/5 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-black/20 flex items-center justify-between">
               <span class="text-sm font-black text-slate-800 dark:text-white">سجل القضايا</span>
-              <span class="text-[10px] font-black bg-[#d4af37]/10 text-[#b8962d] border border-[#d4af37]/20 px-3 py-1 rounded-full">
+              <span class="text-[10px] font-black bg-[var(--workspace-primary)]/10 text-[var(--workspace-primary-dark)] border border-[var(--workspace-primary)]/20 px-3 py-1 rounded-full">
                 إجمالي {{ stats.total_cases }} قضية
               </span>
             </div>
@@ -171,7 +171,7 @@
                     </td>
                     <td class="px-5 py-4 text-center">
                       <Link :href="`/cases/${c.id}`"
-                        class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 inline-flex items-center justify-center text-slate-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all">
+                        class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 inline-flex items-center justify-center text-slate-400 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all">
                         <i class="fas fa-external-link-alt text-xs"></i>
                       </Link>
                     </td>
@@ -279,7 +279,7 @@
               إلغاء
             </button>
             <button type="submit" :disabled="caseForm.processing"
-              class="flex-[2] py-3 bg-[#d4af37] text-[#1e272e] font-black rounded-xl hover:bg-[#b8962d] transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[#d4af37]/20">
+              class="flex-[2] py-3 bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] font-black rounded-xl hover:bg-[var(--workspace-primary-dark)] transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[var(--workspace-primary)]/20">
               <i v-if="caseForm.processing" class="fas fa-spinner fa-spin text-sm"></i>
               <i v-else class="fas fa-save text-sm"></i>
               حفظ بيانات القضية
@@ -395,9 +395,9 @@ watch(() => props.flash, (val) => {
   color: #1e293b;
 }
 .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .form-input {
   background-color: rgba(0, 0, 0, 0.2);
@@ -405,7 +405,7 @@ watch(() => props.flash, (val) => {
   color: white;
 }
 :where(.dark) .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: rgba(0, 0, 0, 0.3);
 }
 </style>

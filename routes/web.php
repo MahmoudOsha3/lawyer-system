@@ -10,6 +10,7 @@ use App\Http\Controllers\Dashboard\ClientController;
 use App\Http\Controllers\Dashboard\FinanceController;
 use App\Http\Controllers\Dashboard\NotificationController;
 use App\Http\Controllers\Dashboard\SettingController;
+use App\Http\Controllers\Admin\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -18,8 +19,18 @@ use Inertia\Inertia;
 Route::get('login' , [AuthController::class , 'login' ])->name('login');
 Route::post('login/store', [AuthController::class ,'loginCheck']);
 
+Route::middleware(['auth', 'platform.admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/workspaces', [WorkspaceController::class, 'index'])->name('workspaces.index');
+    Route::post('/workspaces', [WorkspaceController::class, 'store'])->name('workspaces.store');
+    Route::put('/workspaces/{workspace}', [WorkspaceController::class, 'update'])->name('workspaces.update');
+    Route::post('/workspaces/{workspace}/users', [WorkspaceController::class, 'addUser'])->name('workspaces.users.store');
+});
 
-Route::group(['middleware'=> 'auth'], function () {
+Route::post('logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::group(['middleware'=> ['auth', 'workspace.access']], function () {
     Route::get('/', [DashboardController::class , 'index'])->name('dashboard');
     Route::apiResource('cases' , CaseController::class) ;
     Route::resource('clients', ClientController::class);
@@ -41,8 +52,6 @@ Route::group(['middleware'=> 'auth'], function () {
     Route::get('/notifications',             [NotificationController::class, 'index']);
     Route::patch('/notifications/read-all',  [NotificationController::class, 'markAllAsRead']);
     Route::patch('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
-
-    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 });
 

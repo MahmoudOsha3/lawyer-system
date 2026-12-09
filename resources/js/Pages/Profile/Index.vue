@@ -2,7 +2,7 @@
   <Head title="الإعدادات" />
 
   <DashboardLayout>
-    <div class="max-w-4xl mx-auto px-4 sm:px-0 pb-16 pt-6">
+    <div class="w-full pb-16 pt-6">
 
       <!-- Header -->
       <div class="mb-8">
@@ -34,7 +34,7 @@
 
           <div class="settings-card">
             <div class="settings-card-header">
-              <i class="fas fa-building text-[#d4af37]"></i>
+              <i class="fas fa-building text-[var(--workspace-primary)]"></i>
               <h2 class="settings-card-title">بيانات المكتب الأساسية</h2>
             </div>
 
@@ -43,6 +43,21 @@
                 <label class="form-label">اسم المكتب *</label>
                 <input v-model="officeForm.office_name" type="text" class="form-input" placeholder="مثال: مكتب محمود عثمان للمحاماة" required />
                 <p v-if="officeForm.errors.office_name" class="err-msg">{{ officeForm.errors.office_name }}</p>
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="form-label">اللون الأساسي للمكتب</label>
+                <div class="flex items-center gap-3">
+                  <input v-model="officeForm.primary_color" type="color" aria-label="اختيار اللون الأساسي للمكتب"
+                    class="h-12 w-16 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" />
+                  <div class="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
+                    <span class="h-6 w-6 rounded-full border border-black/10"
+                      :style="{ backgroundColor: officeForm.primary_color }"></span>
+                    <span class="font-mono text-xs font-bold text-slate-600">{{ officeForm.primary_color }}</span>
+                  </div>
+                </div>
+                <p class="mt-2 text-[11px] font-bold text-slate-400">سيظهر اللون بعد الحفظ في واجهة جميع مستخدمي المكتب.</p>
+                <p v-if="officeForm.errors.primary_color" class="err-msg">{{ officeForm.errors.primary_color }}</p>
               </div>
 
               <div>
@@ -92,7 +107,7 @@
           <!-- بيانات القيد النقابي -->
           <div class="settings-card">
             <div class="settings-card-header">
-              <i class="fas fa-id-card text-[#d4af37]"></i>
+              <i class="fas fa-id-card text-[var(--workspace-primary)]"></i>
               <h2 class="settings-card-title">بيانات القيد النقابي</h2>
             </div>
 
@@ -150,7 +165,7 @@
 
           <div class="settings-card">
             <div class="settings-card-header">
-              <i class="fas fa-user text-[#d4af37]"></i>
+              <i class="fas fa-user text-[var(--workspace-primary)]"></i>
               <h2 class="settings-card-title">البيانات الشخصية</h2>
             </div>
 
@@ -194,7 +209,7 @@
 
           <div class="settings-card">
             <div class="settings-card-header">
-              <i class="fas fa-lock text-[#d4af37]"></i>
+              <i class="fas fa-lock text-[var(--workspace-primary)]"></i>
               <h2 class="settings-card-title">تغيير كلمة المرور</h2>
             </div>
 
@@ -316,6 +331,7 @@ import { toast } from 'vue-sonner'
 // ── Props ──────────────────────────────────────────
 const props = defineProps({
   settings: Object, // بيانات المكتب المحفوظة (ممكن تيجي null لو لسه مفيش سجل)
+  workspace: Object,
   user:     Object, // بيانات المستخدم الحالي
 })
 
@@ -338,6 +354,7 @@ const tabs = [
 // بيانات المكتب
 const officeForm = useForm({
   office_name:   props.settings?.office_name   || '',
+  primary_color: props.workspace?.primary_color || '#d4af37',
   office_phone:  props.settings?.office_phone  || '',
   mobile:        props.settings?.mobile        || '',
   address:       props.settings?.address       || '',
@@ -373,6 +390,13 @@ watch(
     officeForm.bar_status    = val?.bar_status    || 'مشتغل'
   },
   { deep: true }
+)
+
+watch(
+  () => props.workspace?.primary_color,
+  (color) => {
+    officeForm.primary_color = color || '#d4af37'
+  }
 )
 
 const saveOffice = () => {
@@ -526,9 +550,9 @@ const passwordRequirements = computed(() => {
   color: #1e293b;
 }
 .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .form-input {
   background-color: rgba(0,0,0,0.2);
@@ -536,7 +560,7 @@ const passwordRequirements = computed(() => {
   color: white;
 }
 :where(.dark) .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: rgba(0,0,0,0.3);
 }
 
@@ -552,15 +576,15 @@ const passwordRequirements = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: #d4af37;
-  color: #1e272e;
+  background-color: var(--workspace-primary);
+  color: var(--workspace-primary-contrast);
   padding: 0.75rem 2rem;
   border-radius: 0.75rem;
   font-size: 0.8rem;
   font-weight: 900;
   transition: all 0.2s;
-  box-shadow: 0 4px 14px rgba(212,175,55,0.25);
+  box-shadow: 0 4px 14px rgba(var(--workspace-primary-rgb),0.25);
 }
-.save-btn:hover:not(:disabled) { background-color: #b8962d; }
+.save-btn:hover:not(:disabled) { background-color: var(--workspace-primary-dark); }
 .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 </style>

@@ -7,6 +7,32 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Workspace isolation and platform administration
+
+Each office is stored in its own workspace. Existing users and records are
+preserved together in a single legacy workspace when the new migration runs;
+its payment status starts as unpaid until an administrator confirms payment.
+New workspaces and their first account, additional office users, and the
+`paid` / `unpaid` / `suspended` status are managed from `/admin/workspaces`.
+
+To grant platform administration, first create the administrator's normal user
+account. After migration, run `php artisan db:seed --class=PlatformAdminSeeder`;
+the seeder prompts for that existing account's email and stores its role in the
+database, so the role does not depend on cached environment configuration. Use
+a dedicated administrator account where possible. Back up the production
+database and test the migration on a copy before deploying; then run
+`php artisan migrate --force`. Run `npm run build` and deploy the generated
+`public/build` assets together with the PHP release so the admin page is
+available to the Inertia page resolver.
+
+After the migration, run `php artisan workspaces:secure-case-files` to move
+existing case documents from public storage into private workspace storage.
+Back up uploaded files first; the command verifies each private copy before
+removing its public copy. Suspended workspaces cannot access office data, and
+case documents are delivered through authenticated, workspace-scoped routes.
+Office users can change their workspace's primary interface color from
+Settings → Office Details; the default remains the existing gold.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

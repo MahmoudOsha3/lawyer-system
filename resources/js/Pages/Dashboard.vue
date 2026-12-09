@@ -2,7 +2,7 @@
   <Head title="لوحة التحكم" />
 
   <DashboardLayout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-0 py-6 space-y-6">
+    <div class="w-full py-6 space-y-6">
 
       <!-- ── Welcome ── -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -12,12 +12,12 @@
           </h1>
           <p class="text-xs font-bold text-slate-400 mt-1">
             {{ today }} — لديك
-            <span class="text-[#b8962d] font-black">{{ upcomingSessions.length }}</span>
+            <span class="text-[var(--workspace-primary-dark)] font-black">{{ upcomingSessions.length }}</span>
             جلسة خلال الأيام القادمة
           </p>
         </div>
         <div class="flex items-center gap-2 text-[10px] font-black text-slate-400 bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 px-4 py-2 rounded-xl">
-          <i class="fas fa-clock text-[#d4af37]"></i>
+          <i class="fas fa-clock text-[var(--workspace-primary)]"></i>
           {{ currentTime }}
         </div>
       </div>
@@ -25,12 +25,12 @@
       <!-- ── Stats Row ── -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
 
-        <Link href="/sessions" class="group bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 rounded-xl p-4 shadow-sm hover:border-[#d4af37]/40 transition-all block">
+        <Link href="/sessions" class="group bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 rounded-xl p-4 shadow-sm hover:border-[var(--workspace-primary)]/40 transition-all block">
           <div class="flex items-start justify-between mb-3">
             <div class="w-10 h-10 rounded-lg bg-[#FAEEDA] dark:bg-amber-500/10 flex items-center justify-center">
               <i class="fas fa-gavel text-sm text-[#854F0B] dark:text-amber-400"></i>
             </div>
-            <span class="text-[9px] font-black text-slate-300 dark:text-white/10 group-hover:text-[#d4af37]/30 transition-colors">
+            <span class="text-[9px] font-black text-slate-300 dark:text-white/10 group-hover:text-[var(--workspace-primary)]/30 transition-colors">
               <i class="fas fa-arrow-left"></i>
             </span>
           </div>
@@ -92,7 +92,7 @@
               <span class="text-sm font-black text-slate-800 dark:text-white">الجلسات القادمة</span>
             </div>
             <Link href="/sessions"
-              class="text-[10px] font-black text-[#b8962d] border border-[#d4af37]/30 bg-[#FAEEDA] dark:bg-amber-500/10 dark:border-amber-500/20 px-3 py-1.5 rounded-lg hover:bg-[#FAC775]/40 transition-colors">
+              class="text-[10px] font-black text-[var(--workspace-primary-dark)] border border-[var(--workspace-primary)]/30 bg-[#FAEEDA] dark:bg-amber-500/10 dark:border-amber-500/20 px-3 py-1.5 rounded-lg hover:bg-[#FAC775]/40 transition-colors">
               عرض الكل <i class="fas fa-arrow-left mr-1 text-[9px]"></i>
             </Link>
           </div>
@@ -101,7 +101,7 @@
               class="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition-all">
               <!-- يوم / تاريخ -->
               <div class="w-12 h-12 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-col items-center justify-center flex-shrink-0">
-                <span class="text-xs font-black text-[#b8962d]">{{ getDayNum(session.session_date) }}</span>
+                <span class="text-xs font-black text-[var(--workspace-primary-dark)]">{{ getDayNum(session.session_date) }}</span>
                 <span class="text-[9px] font-black text-slate-400 uppercase">{{ getMonthName(session.session_date) }}</span>
               </div>
               <div class="flex-1 min-w-0">
@@ -109,7 +109,7 @@
                   {{ session.case?.client?.name }}
                 </p>
                 <p class="text-[10px] font-bold text-slate-400 mt-0.5 truncate">
-                  <i class="fas fa-gavel text-[9px] ml-1 text-[#d4af37]"></i>
+                  <i class="fas fa-gavel text-[9px] ml-1 text-[var(--workspace-primary)]"></i>
                   {{ session.case?.case_number }} — {{ session.case?.court }}
                 </p>
               </div>

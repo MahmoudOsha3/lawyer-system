@@ -7,6 +7,7 @@ use App\Models\CaseSession;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Validation\Rule;
 
 class CaseSessionController extends Controller
 {
@@ -89,7 +90,10 @@ class CaseSessionController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'case_id' => 'required|exists:cases,id' ,
+            'case_id' => [
+                'required',
+                Rule::exists('cases', 'id')->where('workspace_id', $request->user()->workspace_id),
+            ],
             'session_date' => 'required|date' ,
             'session_result' => 'nullable|string|max:500' ,
             'next_session' => 'nullable|date|gt:session_date'

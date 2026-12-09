@@ -2,7 +2,7 @@
   <Head title="إدارة القضايا" />
 
   <DashboardLayout>
-    <div class="max-w-7xl mx-auto px-4 sm:px-0 pb-10 pt-6">
+    <div class="w-full pb-10 pt-6">
 
       <!-- ── Header ── -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
@@ -11,7 +11,7 @@
           <p class="text-xs font-bold text-slate-400 mt-1">تتبع ملفات القضايا والتحصيل المالي الخاص بمكتبكم</p>
         </div>
         <button @click="openAddModal"
-          class="inline-flex items-center gap-2 bg-[#d4af37] hover:bg-[#b8962d] text-[#1e272e] px-5 py-2.5 rounded-xl font-black text-sm shadow-lg shadow-[#d4af37]/20 transition-all">
+          class="inline-flex items-center gap-2 bg-[var(--workspace-primary)] hover:bg-[var(--workspace-primary-dark)] text-[var(--workspace-primary-contrast)] px-5 py-2.5 rounded-xl font-black text-sm shadow-lg shadow-[var(--workspace-primary)]/20 transition-all">
           <i class="fas fa-plus-circle"></i> إضافة قضية جديدة
         </button>
       </div>
@@ -44,7 +44,7 @@
 
           <!-- مؤشر التحميل -->
           <i v-if="isSearching"
-            class="fas fa-spinner fa-spin absolute left-3.5 top-1/2 -translate-y-1/2 text-[#d4af37] text-sm pointer-events-none"></i>
+            class="fas fa-spinner fa-spin absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--workspace-primary)] text-sm pointer-events-none"></i>
 
           <!-- زر المسح -->
           <button v-if="searchQuery && !isSearching"
@@ -136,7 +136,7 @@
           <!-- Card Footer: أزرار العمليات -->
           <div class="flex items-center gap-2 px-4 pb-4">
             <Link :href="`/cases/${legalCase.id}`"
-              class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-black border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-[#d4af37] hover:border-[#d4af37]/40 transition-all">
+              class="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-black border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/40 transition-all">
               <i class="fas fa-external-link-alt text-[10px]"></i> تفاصيل
             </Link>
             <button @click="openEditModal(legalCase)"
@@ -217,7 +217,7 @@
                 <td class="px-5 py-4">
                   <div class="flex items-center justify-center gap-1.5">
                     <Link :href="`/cases/${legalCase.id}`"
-                      class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all"
+                      class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-400 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all"
                       title="عرض تفاصيل القضية">
                       <i class="fas fa-external-link-alt text-xs"></i>
                     </Link>
@@ -261,7 +261,7 @@
             v-if="cases.prev_page_url"
             :href="cases.prev_page_url"
             preserve-state
-            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
             <i class="fas fa-chevron-right"></i>
           </Link>
 
@@ -272,8 +272,8 @@
               :href="cases.path + '?page=' + page + pageQuerySuffix"
               preserve-state
               :class="page === cases.current_page
-                ? 'bg-[#d4af37] text-[#1e272e] border-[#d4af37]'
-                : 'border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30'"
+                ? 'bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] border-[var(--workspace-primary)]'
+                : 'border-slate-200 dark:border-white/10 text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30'"
               class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs font-black transition-all">
               {{ page }}
             </Link>
@@ -283,7 +283,7 @@
             v-if="cases.next_page_url"
             :href="cases.next_page_url"
             preserve-state
-            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[#d4af37] hover:border-[#d4af37]/30 transition-all text-xs">
+            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 hover:text-[var(--workspace-primary)] hover:border-[var(--workspace-primary)]/30 transition-all text-xs">
             <i class="fas fa-chevron-left"></i>
           </Link>
         </div>
@@ -322,7 +322,7 @@
                   @focus="showClientDropdown = true"
                   type="text"
                   :placeholder="selectedClient ? selectedClient.name : 'ابحث عن اسم الموكل...'"
-                  :class="selectedClient ? 'border-[#d4af37]' : ''"
+                  :class="selectedClient ? 'border-[var(--workspace-primary)]' : ''"
                   class="form-input pr-9"
                   autocomplete="off"
                 />
@@ -429,7 +429,7 @@
               إلغاء
             </button>
             <button type="submit" :disabled="caseForm.processing"
-              class="flex-[2] py-3 bg-[#d4af37] text-[#1e272e] font-black rounded-xl hover:bg-[#b8962d] transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[#d4af37]/20">
+              class="flex-[2] py-3 bg-[var(--workspace-primary)] text-[var(--workspace-primary-contrast)] font-black rounded-xl hover:bg-[var(--workspace-primary-dark)] transition-all flex items-center justify-center gap-2 disabled:opacity-60 shadow-lg shadow-[var(--workspace-primary)]/20">
               <i v-if="caseForm.processing" class="fas fa-spinner fa-spin text-xs"></i>
               <i v-else class="fas fa-save text-xs"></i>
               {{ isEdit ? 'حفظ التعديلات' : 'حفظ بيانات القضية' }}
@@ -707,16 +707,16 @@ const statusPill = (s) => {
   width: 100%;
 }
 .filter-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .filter-input {
   background-color: rgba(0, 0, 0, 0.2);
   border-color: rgba(255, 255, 255, 0.08);
   color: white;
 }
-:where(.dark) .filter-input:focus { border-color: #d4af37; }
+:where(.dark) .filter-input:focus { border-color: var(--workspace-primary); }
 
 .form-label {
   display: block;
@@ -740,9 +740,9 @@ const statusPill = (s) => {
   color: #1e293b;
 }
 .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #fff;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 0 3px rgba(var(--workspace-primary-rgb),0.1);
 }
 :where(.dark) .form-input {
   background-color: rgba(0, 0, 0, 0.2);
@@ -750,7 +750,7 @@ const statusPill = (s) => {
   color: white;
 }
 :where(.dark) .form-input:focus {
-  border-color: #d4af37;
+  border-color: var(--workspace-primary);
   background-color: #0000004d;
 }
 .err-msg {

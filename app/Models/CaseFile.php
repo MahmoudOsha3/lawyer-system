@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Concerns\BelongsToWorkspace;
 
 class CaseFile extends Model
 {
-    use HasFactory;
+    use BelongsToWorkspace, HasFactory;
 
     protected $fillable = [
         'case_id',
@@ -25,8 +26,12 @@ class CaseFile extends Model
 
         public function getFileSizeAttribute()
     {
-        if (Storage::disk('files')->exists($this->file)) {
-            $size = Storage::disk('files')->size($this->file); // الحجم بالبايت
+            $disk = Storage::disk('private_files')->exists($this->file)
+                ? 'private_files'
+                : 'files';
+
+            if (Storage::disk($disk)->exists($this->file)) {
+                $size = Storage::disk($disk)->size($this->file);
             if ($size >= 1024 * 1024) {
                 return round($size / (1024 * 1024), 2) . ' MB';
             } elseif ($size >= 1024) {
@@ -40,6 +45,11 @@ class CaseFile extends Model
 
     public function getDownloadUrlAttribute()
     {
-        return Storage::disk('files')->url($this->file);
+        return route('case-files.download', $this);
+    }
+
+    protected function workspaceParentKeys(): array
+    {
+        return ['case_id' => Cases::class];
     }
 }

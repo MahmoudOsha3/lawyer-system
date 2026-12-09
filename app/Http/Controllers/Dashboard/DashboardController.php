@@ -50,7 +50,7 @@ class DashboardController extends Controller
             'recentClients'    => $recentClients,
             'recentCases'      => $recentCases,
             'recentPayments'   => $recentPayments,
-            'officeName'       => auth()->user()->name ?? 'محمود',
+            'officeName'       => auth()->user()->workspace->name ?? auth()->user()->name,
         ]);
     }
 }

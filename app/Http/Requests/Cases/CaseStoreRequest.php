@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Cases;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CaseStoreRequest extends FormRequest
 {
@@ -17,7 +18,10 @@ class CaseStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'client_id' => 'required|exists:clients,id',
+            'client_id' => [
+                'required',
+                Rule::exists('clients', 'id')->where('workspace_id', $this->user()->workspace_id),
+            ],
             'case_number' => 'required|string|max:50',
             'case_type' => 'required|string',
             'court' => 'required|string|max:255',

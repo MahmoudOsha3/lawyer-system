@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use App\Models\Setting;
@@ -17,6 +18,9 @@ class SettingController extends Controller
 
         return Inertia::render('Profile/Index', [
             'settings' => Setting::first(),
+            'workspace' => [
+                'primary_color' => $user->workspace->primary_color,
+            ],
             // مش بنستخدم ->only() على الموديل لأنها مش method
             // أصلية في Eloquent (دي method خاصة بـ Request/Collection)،
             // بنبني الأراي يدوياً بدل ما نعتمد على method ممكن
@@ -44,12 +48,24 @@ class SettingController extends Controller
             'bar_date'      => 'nullable|date',
             'bar_degree'    => 'nullable|string|max:100',
             'bar_status'    => 'nullable|string|max:50',
+            'primary_color' => ['sometimes', 'required', 'regex:/^#[0-9a-fA-F]{6}$/'],
         ]);
 
-        Setting::updateOrCreate(
-            ['id' => 1],
-            $validated
-        );
+        $primaryColor = $validated['primary_color'] ?? null;
+        unset($validated['primary_color']);
+        $workspace = $request->user()->workspace;
+
+        DB::transaction(function () use ($validated, $primaryColor, $workspace) {
+            $setting = Setting::query()->first() ?? new Setting();
+            $setting->fill($validated);
+            $setting->save();
+
+            if ($primaryColor !== null) {
+                $workspace->update([
+                    'primary_color' => $primaryColor,
+                ]);
+            }
+        });
 
         return back()->with('success', 'تم حفظ بيانات المكتب بنجاح');
     }

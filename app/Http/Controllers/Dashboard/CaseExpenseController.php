@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\CaseExpense;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CaseExpenseController extends Controller
 {
@@ -23,7 +24,10 @@ class CaseExpenseController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'case_id' => 'required|exists:cases,id' ,
+            'case_id' => [
+                'required',
+                Rule::exists('cases', 'id')->where('workspace_id', $request->user()->workspace_id),
+            ],
             'title' => 'required|string|max:255' ,
             'amount' => 'required|numeric|min:1',
             'expense_date' => 'required|date' ,
@@ -72,8 +76,7 @@ class CaseExpenseController extends Controller
     public function payExpense(Request $request , CaseExpense $caseExpense)
     {
         $request->validate(['status' => 'required|in:pending,paid']) ;
-        $expense = CaseExpense::findorfail($request->expense_id);
-        $expense->update([
+        $caseExpense->update([
             'status' => $request->status
         ]) ;
         return back()->with('success', 'تم تحديث حالة دفع المصروف بنجاح');    }
