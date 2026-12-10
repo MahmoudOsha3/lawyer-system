@@ -18,21 +18,41 @@
 
       <!-- ── Stats ── -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
-        <div class="bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 rounded-xl p-4">
-          <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">إجمالي القضايا</p>
-          <p class="text-2xl font-black text-slate-900 dark:text-white">{{ cases.total }}</p>
+        <div class="stat-card bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/5">
+          <div class="stat-icon bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300">
+            <i class="fas fa-folder-open"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="stat-label text-slate-500 dark:text-slate-400">إجمالي القضايا</p>
+            <p class="stat-value text-slate-900 dark:text-white">{{ props.stats.total }}</p>
+          </div>
         </div>
-        <div class="bg-[#EAF3DE] dark:bg-emerald-500/[0.06] border border-[#C0DD97] dark:border-emerald-500/20 rounded-xl p-4">
-          <p class="text-[10px] font-black text-[#3B6D11] dark:text-emerald-400 uppercase tracking-widest mb-1.5">قضايا نشطة</p>
-          <p class="text-2xl font-black text-[#27500A] dark:text-emerald-300">{{ openCount }}</p>
+        <div class="stat-card bg-emerald-50/80 dark:bg-emerald-500/[0.06] border-emerald-200 dark:border-emerald-500/20">
+          <div class="stat-icon bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+            <i class="fas fa-circle-check"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="stat-label text-emerald-700 dark:text-emerald-400">قضايا نشطة</p>
+            <p class="stat-value text-emerald-900 dark:text-emerald-300">{{ props.stats.open }}</p>
+          </div>
         </div>
-        <div class="bg-[#FAEEDA] dark:bg-amber-500/[0.06] border border-[#FAC775] dark:border-amber-500/20 rounded-xl p-4">
-          <p class="text-[10px] font-black text-[#854F0B] dark:text-amber-400 uppercase tracking-widest mb-1.5">قيد الإعداد</p>
-          <p class="text-2xl font-black text-[#633806] dark:text-amber-300">{{ pendingCount }}</p>
+        <div class="stat-card bg-amber-50/80 dark:bg-amber-500/[0.06] border-amber-200 dark:border-amber-500/20">
+          <div class="stat-icon bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="stat-label text-amber-700 dark:text-amber-400">قيد الإعداد</p>
+            <p class="stat-value text-amber-900 dark:text-amber-300">{{ props.stats.pending }}</p>
+          </div>
         </div>
-        <div class="bg-[#FCEBEB] dark:bg-red-500/[0.06] border border-[#F7C1C1] dark:border-red-500/20 rounded-xl p-4">
-          <p class="text-[10px] font-black text-[#A32D2D] dark:text-red-400 uppercase tracking-widest mb-1.5">مغلقة</p>
-          <p class="text-2xl font-black text-[#791F1F] dark:text-red-300">{{ closedCount }}</p>
+        <div class="stat-card bg-red-50/80 dark:bg-red-500/[0.06] border-red-200 dark:border-red-500/20">
+          <div class="stat-icon bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="stat-label text-red-700 dark:text-red-400">مغلقة</p>
+            <p class="stat-value text-red-900 dark:text-red-300">{{ props.stats.closed }}</p>
+          </div>
         </div>
       </div>
 
@@ -40,7 +60,7 @@
       <div class="bg-white dark:bg-[#111827] border border-slate-100 dark:border-white/5 rounded-2xl p-4 mb-5">
         <div class="relative">
           <!-- أيقونة البحث -->
-          <i class="fas fa-search absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
+          <i class="fas fa-search absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none"></i>
 
           <!-- مؤشر التحميل -->
           <i v-if="isSearching"
@@ -58,13 +78,13 @@
             @input="onSearchInput"
             type="text"
             placeholder="ابحث باسم الموكل أو رقم القضية..."
-            class="filter-input pr-10 pl-10"
+            class="filter-input pr-14 pl-12"
           />
         </div>
 
         <!-- تلميح -->
-        <p class="text-[10px] font-bold text-slate-400 mt-2 flex items-center gap-1.5">
-          <i class="fas fa-info-circle text-[9px]"></i>
+        <p class="text-xs font-bold text-slate-400 mt-2.5 flex items-center gap-1.5">
+          <i class="fas fa-info-circle text-[10px]"></i>
           يمكنك البحث باسم الموكل أو رقم القضية — البحث تلقائي عند الكتابة
         </p>
       </div>
@@ -312,7 +332,7 @@
           <div class="grid grid-cols-2 gap-4 mb-5">
 
             <!-- اختيار الموكل -->
-            <div class="col-span-2" v-if="!isEdit">
+            <div class="col-span-2">
               <label class="form-label">الموكل *</label>
               <div class="relative">
                 <i class="fas fa-user absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -321,18 +341,22 @@
                   @input="onClientSearch"
                   @focus="showClientDropdown = true"
                   type="text"
-                  :placeholder="selectedClient ? selectedClient.name : 'ابحث عن اسم الموكل...'"
+                  placeholder="ابحث واختر اسم الموكل..."
                   :class="selectedClient ? 'border-[var(--workspace-primary)]' : ''"
                   class="form-input pr-9"
                   autocomplete="off"
                 />
-                <div v-if="showClientDropdown && filteredClients.length"
+                <div v-if="showClientDropdown"
                   class="absolute top-full right-0 left-0 z-50 mt-1 bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/10 rounded-xl shadow-xl overflow-hidden max-h-48 overflow-y-auto">
+                  <p v-if="!filteredClients.length"
+                    class="px-4 py-3 text-sm font-bold text-slate-400 text-center">
+                    لا توجد نتائج مطابقة
+                  </p>
                   <button
                     v-for="client in filteredClients"
                     :key="client.id"
                     type="button"
-                    @click="selectClient(client)"
+                    @click.stop="selectClient(client)"
                     class="w-full text-right px-4 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-[#FAEEDA] dark:hover:bg-amber-500/10 hover:text-[#854F0B] dark:hover:text-amber-400 transition-colors flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-full bg-[#FAEEDA] dark:bg-amber-500/10 flex items-center justify-center text-[10px] font-black text-[#854F0B] dark:text-amber-400 flex-shrink-0">
                       {{ client.name.charAt(0) }}
@@ -486,6 +510,7 @@ import { toast } from 'vue-sonner'
 // ── Props ──────────────────────────────────────────
 const props = defineProps({
   cases:   Object, // Laravel Paginated
+  stats:   Object,
   filters: Object, // { name, case_number }
   clients: Array,  // [ { id, name } ]
 })
@@ -532,7 +557,7 @@ const clearSearch = () => {
   searchQuery.value = ''
   isSearching.value = false
   clearTimeout(searchTimer)
-  router.get(route('cases.index'), {}, { preserveState: false, replace: true })
+  router.get('/cases', {}, { preserveState: false, replace: true })
 }
 
 // suffix للـ pagination يحافظ على الفلاتر
@@ -564,7 +589,8 @@ const onClientSearch = () => {
 const selectClient = (client) => {
   selectedClient.value     = client
   clientSearch.value       = client.name
-  caseForm.client_id       = client.id
+  caseForm.client_id       = String(client.id)
+  caseForm.clearErrors('client_id')
   showClientDropdown.value = false
 }
 
@@ -576,11 +602,6 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', closeDropdown)
   clearTimeout(searchTimer)
 })
-
-// ── Stats ──────────────────────────────────────────
-const openCount    = computed(() => props.cases.data.filter(c => c.status === 'open').length)
-const pendingCount = computed(() => props.cases.data.filter(c => c.status === 'pending').length)
-const closedCount  = computed(() => props.cases.data.filter(c => c.status === 'closed').length)
 
 // ── Pagination Pages ───────────────────────────────
 const paginationPages = computed(() => {
@@ -626,13 +647,22 @@ const openAddModal = () => {
 const openEditModal = (legalCase) => {
   isEdit.value          = true
   selectedCase.value    = legalCase
-  caseForm.client_id    = legalCase.client_id    || ''
+  selectedClient.value  = legalCase.client
+    ? { id: legalCase.client_id, name: legalCase.client.name }
+    : props.clients.find(client => client.id === legalCase.client_id) || null
+  clientSearch.value    = selectedClient.value?.name || ''
+  showClientDropdown.value = false
+  caseForm.client_id    = String(legalCase.client_id || '')
   caseForm.case_number  = legalCase.case_number  || ''
   caseForm.case_type    = legalCase.case_type    || ''
   caseForm.court        = legalCase.court        || ''
   caseForm.opponent     = legalCase.opponent     || ''
-  caseForm.start_date   = legalCase.start_date   || ''
-  caseForm.next_session = legalCase.next_session || ''
+  caseForm.start_date   = legalCase.start_date
+    ? String(legalCase.start_date).substring(0, 10)
+    : ''
+  caseForm.next_session = legalCase.next_session
+    ? String(legalCase.next_session).substring(0, 10)
+    : ''
   caseForm.case_price   = legalCase.case_price   || ''
   caseForm.description  = legalCase.description  || ''
   caseForm.status       = legalCase.status       || 'pending'
@@ -640,6 +670,14 @@ const openEditModal = (legalCase) => {
 }
 
 const submitForm = () => {
+  if (!selectedClient.value) {
+    caseForm.setError('client_id', 'يجب اختيار موكل من القائمة.')
+    toast.error('اختر الموكل قبل حفظ القضية')
+    return
+  }
+
+  caseForm.client_id = String(selectedClient.value.id)
+
   if (isEdit.value) {
     caseForm.put(`/cases/${selectedCase.value.id}`, {
       onSuccess: () => { modals.form = false; toast.success('تم التعديل بنجاح') },
@@ -658,8 +696,10 @@ const openDeleteConfirm = (legalCase) => {
 }
 
 const confirmDelete = () => {
+  if (!selectedCase.value?.id) return
+
   deleteProcessing.value = true
-  router.delete(route('cases.destroy', selectedCase.value.id), {
+  router.delete(`/cases/${selectedCase.value.id}`, {
     onSuccess: () => {
       modals.delete          = false
       deleteProcessing.value = false
@@ -694,12 +734,53 @@ const statusPill = (s) => {
 </script>
 
 <style scoped>
+.stat-card {
+  min-height: 94px;
+  border-width: 1px;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+}
+.stat-label {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 900;
+}
+.stat-value {
+  font-size: 1.875rem;
+  line-height: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
 .filter-input {
   background-color: #f8fafc;
   border: 1.5px solid #e2e8f0;
   border-radius: 0.625rem;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
+  height: 48px;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  padding-right: 3.5rem;
+  padding-left: 3rem;
+  font-size: 1rem;
   font-weight: 700;
   outline: none;
   transition: all 0.2s;

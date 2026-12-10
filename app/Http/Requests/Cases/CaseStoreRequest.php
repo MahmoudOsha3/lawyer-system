@@ -33,4 +33,12 @@ class CaseStoreRequest extends FormRequest
             'status' => 'required|string|in:pending,open,closed'
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'client_id.required' => 'يجب اختيار موكل للقضية.',
+            'client_id.exists' => 'الموكل المحدد غير موجود في هذا المكتب.',
+        ];
+    }
 }
