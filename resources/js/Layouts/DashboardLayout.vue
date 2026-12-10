@@ -48,19 +48,19 @@
           <div v-else class="pt-3 pb-1 flex justify-center">
             <div class="w-5 h-px bg-slate-200 dark:bg-white/10"></div>
           </div>
-
-          <NavLink href="/cases"
-            icon="fas fa-folder-open"
-            label="إدارة القضايا"
-            :active="$page.url.startsWith('/cases')"
-            :collapsed="isSidebarCollapsed"
-          />
           <NavLink href="/clients"
             icon="fas fa-user-tie"
             label="الموكلين"
             :active="$page.url.startsWith('/clients')"
             :collapsed="isSidebarCollapsed"
           />
+          <NavLink href="/cases"
+            icon="fas fa-folder-open"
+            label="إدارة القضايا"
+            :active="$page.url.startsWith('/cases')"
+            :collapsed="isSidebarCollapsed"
+          />
+
           <NavLink href="/sessions"
             icon="fas fa-gavel"
             label="الجلسات"
