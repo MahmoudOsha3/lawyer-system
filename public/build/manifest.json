@@ -1,4 +1,8 @@
 {
+  "public/images/mega-soft-logo.jpeg": {
+    "file": "assets/mega-soft-logo-CAbDK8EY.jpeg",
+    "src": "public/images/mega-soft-logo.jpeg"
+  },
   "resources/css/app.css": {
     "file": "assets/app-l0sNRNKZ.js",
     "name": "app",
@@ -6,12 +10,15 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DMF-dW5J.js",
+    "file": "assets/app-Ce6nxK3Y.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
       "assets/app-Bd2YhY1h.css"
+    ],
+    "assets": [
+      "assets/mega-soft-logo-CAbDK8EY.jpeg"
     ]
   }
 }

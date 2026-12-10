@@ -21,9 +21,11 @@
 
         <!-- Logo -->
         <div class="flex items-center gap-3 px-5 h-20 border-b border-slate-100 dark:border-white/5 flex-shrink-0 pb-5">
-          <div class="w-10 h-10 bg-gradient-to-br from-[var(--workspace-primary)] to-[var(--workspace-primary-dark)] rounded-xl flex items-center justify-center shadow-lg shadow-[var(--workspace-primary)]/20 flex-shrink-0">
-            <i class="fas fa-balance-scale text-base text-[#1e293b]"></i>
-          </div>
+          <img
+            :src="megaSoftLogo"
+            alt="Mega Soft"
+            class="w-10 h-10 rounded-xl object-cover flex-shrink-0"
+          >
           <transition name="fade-fast">
             <div v-if="!isSidebarCollapsed" class="overflow-hidden">
               <h1 class="text-slate-800 dark:text-white font-black text-base tracking-tight leading-none whitespace-nowrap">مكتب العدالة</h1>
@@ -280,6 +282,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import NavLink from '@/Components/NavLink.vue'
 import axios from 'axios'
+import megaSoftLogo from '../../../public/images/mega-soft-logo.jpeg'
 
 // ── Sidebar ───────────────────────────────────────────────────────────────────
 const isSidebarOpen      = ref(false)
